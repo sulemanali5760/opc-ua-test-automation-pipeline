@@ -2,5 +2,5 @@
 from opcua_test_pipeline.client import evaluate, exit_code, load_test_case, select_window
 from opcua_test_pipeline.report import generate_report
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 __all__ = ["evaluate", "exit_code", "generate_report", "load_test_case", "select_window"]
