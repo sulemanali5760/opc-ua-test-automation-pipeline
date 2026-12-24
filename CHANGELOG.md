@@ -2,6 +2,11 @@
 
 All notable changes to this project are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## Unreleased
+
+- `opcua-test report` no longer fails with a `KeyError` when a test case names a `condition_variable`
+  without `condition_min`; it uses 0.0, as `opcua-test run` does.
+
 ## 0.2.0 - 2026-11-12
 
 - Installable package with one command: `opcua-test run | report | sim` (was: loose scripts).

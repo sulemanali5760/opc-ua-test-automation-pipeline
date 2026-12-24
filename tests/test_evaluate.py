@@ -231,3 +231,14 @@ def test_report_command_writes_the_report(tmp_path):
     assert main(["report", str(case), str(tmp_path / "run.json"), "--out", str(tmp_path / "r.md")]) == 0
     text = (tmp_path / "r.md").read_text(encoding="utf-8")
     assert "**Verdict:** **PASS**" in text and "**Samples:** 1 at 1.0 Hz" in text
+
+
+def test_report_uses_the_same_default_threshold_as_evaluate():
+    """A condition variable without condition_min used to pass the run, then crash the report."""
+    from opcua_test_pipeline.report import generate_report
+    case = {"test_id": "TC-X", "title": "t", "hypothesis": "h", "procedure": ["p"], "expected_result": "e",
+            "variable": "Current_A", "condition_variable": "Running", "spec": {"min": 0.0, "max": 10.0}}
+    samples = [sample(0, Current_A=1.0, Running=1.0), sample(1, Current_A=2.0, Running=1.0)]
+    run = {"endpoint": "opc.tcp://x", "acquired_at_utc": "2026-01-01T00:00:00+00:00", "samples": samples,
+           "evaluation": {"TC-X": evaluate(samples, case)}}
+    assert "`Running >= 0.0`): 2 samples" in generate_report(case, run)

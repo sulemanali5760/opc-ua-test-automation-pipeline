@@ -63,7 +63,7 @@ def generate_report(test_case: dict, run: dict) -> str:
         if condition_variable:
             lines.append(
                 f"- Condition window (`{condition_variable} >= "
-                f"{test_case['condition_min']}`): {evaluation['window_samples']} samples"
+                f"{test_case.get('condition_min', 0.0)}`): {evaluation['window_samples']} samples"
             )
         else:
             lines.append(f"- Evaluated over the whole run: {evaluation['window_samples']} samples")
